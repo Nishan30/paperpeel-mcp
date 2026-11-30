@@ -3,6 +3,7 @@
 [![npm](https://img.shields.io/npm/v/paperpeel-mcp)](https://www.npmjs.com/package/paperpeel-mcp)
 [![ci](https://github.com/Nishan30/paperpeel-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Nishan30/paperpeel-mcp/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![paperpeel-mcp MCP server](https://glama.ai/mcp/servers/Nishan30/paperpeel-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Nishan30/paperpeel-mcp)
 
 An MCP server that reads arXiv papers the way you would: the outline first, then only the sections that matter.
 Math arrives as clean LaTeX, references come resolved, figures come as images. Hosted by
