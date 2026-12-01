@@ -1,6 +1,6 @@
 {
   "name": "paperpeel-mcp",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "PaperPeel MCP server: read arXiv papers in a tenth of the tokens. Outline first, then just the sections you need, clean LaTeX, resolved references, figures, notation glossaries, reproduction cards and trending papers.",
   "type": "module",
   "license": "MIT",
@@ -43,7 +43,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "prepublishOnly": "npm run typecheck && npm test && npm run build",
-    "start": "node dist/index.js"
+    "start": "node dist/index.js",
+    "snapshot": "node scripts/snapshot-tools.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.30.0",

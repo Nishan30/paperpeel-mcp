@@ -3,7 +3,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { z } from "zod";
-import { createProxyServer, INSTRUCTIONS } from "./proxy";
+import { createProxyServer, INSTRUCTIONS, SNAPSHOT_TOOLS } from "./proxy";
 
 /** A stand-in for the hosted server: one tool, and a counter of connections. */
 function fakeRemote() {
@@ -44,6 +44,22 @@ describe("paperpeel-mcp stdio proxy", () => {
     const r = await client.callTool({ name: "paper_outline", arguments: { arxivId: "1706.03762" } });
     expect((r.content as { text: string }[])[0].text).toBe("outline of 1706.03762");
     expect(remote.state.connections).toBe(1);
+  });
+
+  it("lists the bundled snapshot of tools when the remote can't be reached, so inspectors still see them", async () => {
+    const client = await connectThroughProxy(() => {
+      throw new Error("403 Just a moment...");
+    });
+    const { tools } = await client.listTools();
+    expect(tools.map((t) => t.name)).toEqual(SNAPSHOT_TOOLS.map((t) => t.name));
+    expect(tools.length).toBeGreaterThanOrEqual(9);
+    expect(tools.map((t) => t.name)).toContain("paper_outline");
+  });
+
+  it("still prefers the live list over the snapshot", async () => {
+    const remote = fakeRemote();
+    const client = await connectThroughProxy(remote.upstream);
+    expect((await client.listTools()).tools.map((t) => t.name)).toEqual(["paper_outline"]);
   });
 
   it("returns a readable error instead of crashing when the remote can't be reached", async () => {

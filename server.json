@@ -8,12 +8,12 @@
     "url": "https://github.com/Nishan30/paperpeel-mcp",
     "source": "github"
   },
-  "version": "0.2.1",
+  "version": "0.2.2",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "paperpeel-mcp",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "transport": { "type": "stdio" }
     }
   ],
